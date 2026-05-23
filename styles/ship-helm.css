@@ -1,0 +1,172 @@
+/* op-ship-helm — Foundry v13 module styles
+ * Scoped under .op-ship-helm-app to avoid leaking into Foundry's UI.
+ */
+
+.op-ship-helm-app .window-content {
+  background: #1a2438;
+  color: #e8e3d3;
+  font-family: "Crimson Text", "Signika", serif;
+  padding: 16px;
+}
+
+.op-ship-helm-app h2 {
+  font-family: "Cinzel", "Modesto Condensed", serif;
+  color: #e6b14c;
+  text-shadow: 0 0 8px rgba(230, 177, 76, 0.35);
+  border-bottom: 1px solid #4d7099;
+  padding-bottom: 4px;
+  margin: 0 0 12px;
+}
+
+.op-ship-helm-app .opsh-header { margin-bottom: 12px; }
+.op-ship-helm-app .opsh-sub { color: #c9c2af; margin: 4px 0 0; }
+
+.op-ship-helm-app .opsh-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.op-ship-helm-app .opsh-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.op-ship-helm-app .opsh-grid-5 { grid-template-columns: repeat(5, 1fr); }
+
+.op-ship-helm-app .field { display: flex; flex-direction: column; }
+.op-ship-helm-app label {
+  font-family: "Cinzel", serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #948c75;
+  margin-bottom: 4px;
+}
+.op-ship-helm-app input[type="text"],
+.op-ship-helm-app input[type="number"],
+.op-ship-helm-app select,
+.op-ship-helm-app textarea {
+  background: #0a1320;
+  border: 1px solid #3a5a7f;
+  color: #e8e3d3;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-family: "Crimson Text", serif;
+  font-size: 0.95rem;
+}
+.op-ship-helm-app input:focus,
+.op-ship-helm-app select:focus,
+.op-ship-helm-app textarea:focus {
+  outline: none;
+  border-color: #e6b14c;
+  box-shadow: 0 0 0 2px rgba(230, 177, 76, 0.35);
+}
+
+.op-ship-helm-app .opsh-fieldset {
+  border: 1px solid #3a5a7f;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+  background: #16263b;
+}
+.op-ship-helm-app .opsh-fieldset legend {
+  font-family: "Cinzel", serif;
+  color: #e6b14c;
+  padding: 0 6px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.op-ship-helm-app .opsh-upgrade-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 6px;
+  margin-bottom: 4px;
+  align-items: center;
+}
+
+.op-ship-helm-app .opsh-btn {
+  background: linear-gradient(180deg, #243a55 0%, #1c3148 100%);
+  border: 1px solid #3a5a7f;
+  color: #e8e3d3;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+}
+.op-ship-helm-app .opsh-btn:hover {
+  background: linear-gradient(180deg, #2e4666 0%, #243a55 100%);
+  border-color: #b27e1c;
+  color: #ffd078;
+}
+.op-ship-helm-app .opsh-btn-primary {
+  background: linear-gradient(180deg, #e6b14c 0%, #b27e1c 100%);
+  color: #1a1208;
+  font-weight: 700;
+  border-color: #ffd078;
+}
+.op-ship-helm-app .opsh-btn-xs {
+  padding: 2px 6px;
+  font-size: 0.7rem;
+}
+
+.op-ship-helm-app .opsh-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #2c4866;
+}
+
+.op-ship-helm-app .opsh-pill {
+  background: #16263b;
+  border: 1px solid #3a5a7f;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.op-ship-helm-app .opsh-pill label { display: block; }
+.op-ship-helm-app .opsh-pill span { font-family: "Cinzel", serif; color: #ffd078; }
+
+.op-ship-helm-app .opsh-stat {
+  background: rgba(0,0,0,0.2);
+  border: 1px solid #2c4866;
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+}
+.op-ship-helm-app .opsh-stat label {
+  display: block; margin-bottom: 4px;
+}
+.op-ship-helm-app .opsh-stat span {
+  font-family: "Cinzel", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e6b14c;
+}
+
+.op-ship-helm-app .opsh-rar {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+}
+.op-ship-helm-app .opsh-rar-common { color: #a5a5a5; }
+.op-ship-helm-app .opsh-rar-uncommon { color: #66c266; }
+.op-ship-helm-app .opsh-rar-rare { color: #5fb3d4; }
+.op-ship-helm-app .opsh-rar-legendary { color: #d4a85f; text-shadow: 0 0 6px rgba(212,168,95,0.5); }
+.op-ship-helm-app .opsh-rar-mythic { color: #d47ec0; text-shadow: 0 0 6px rgba(212,126,192,0.5); }
+
+.op-ship-helm-app .opsh-upgrade-list {
+  margin: 4px 0 0 16px;
+  padding: 0;
+  line-height: 1.6;
+}
+
+.op-ship-helm-app .opsh-empty {
+  font-style: italic;
+  color: #948c75;
+  padding: 8px;
+}
+
+.op-ship-helm-app .opsh-meta {
+  font-size: 0.75rem;
+  color: #6b6555;
+  font-style: italic;
+  margin-top: 12px;
+}
