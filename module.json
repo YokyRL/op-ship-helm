@@ -2,7 +2,7 @@
   "id": "op-ship-helm",
   "title": "One Piece Ship Helm",
   "description": "Crew ship dashboard for One Piece D&D 5e campaigns. The GM edits hull, condition, upgrades, and stats; players see a live, read-only dashboard. Imports JSON exported from the One Piece D&D Toolkit (op-dnd-toolkit) ship builder. Compatible with Foundry VTT v13.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "compatibility": {
     "minimum": "13",
     "verified": "13",

@@ -1,172 +1,448 @@
-/* op-ship-helm — Foundry v13 module styles
- * Scoped under .op-ship-helm-app to avoid leaking into Foundry's UI.
- */
+/* One Piece Ship Helm — v1.1.0 styles
+   Scoped under .op-ship-helm-app to avoid leaking into Foundry's UI. */
+
+.op-ship-helm-app {
+  --opsh-bg: #0e1a2b;
+  --opsh-bg-2: #142540;
+  --opsh-bg-3: #1c3055;
+  --opsh-border: #2c4670;
+  --opsh-border-mid: #3a5990;
+  --opsh-gold: #f1c652;
+  --opsh-gold-deep: #c08a1a;
+  --opsh-ink: #f5ecd4;
+  --opsh-ink-dim: #c9bfa3;
+  --opsh-danger: #c64f3a;
+  --opsh-success: #4caf6d;
+}
 
 .op-ship-helm-app .window-content {
-  background: #1a2438;
-  color: #e8e3d3;
-  font-family: "Crimson Text", "Signika", serif;
-  padding: 16px;
+  background: var(--opsh-bg);
+  color: var(--opsh-ink);
+  padding: 14px 18px;
+  font-family: "Signika", "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-y: auto;
 }
 
-.op-ship-helm-app h2 {
-  font-family: "Cinzel", "Modesto Condensed", serif;
-  color: #e6b14c;
-  text-shadow: 0 0 8px rgba(230, 177, 76, 0.35);
-  border-bottom: 1px solid #4d7099;
-  padding-bottom: 4px;
-  margin: 0 0 12px;
-}
-
-.op-ship-helm-app .opsh-header { margin-bottom: 12px; }
-.op-ship-helm-app .opsh-sub { color: #c9c2af; margin: 4px 0 0; }
-
+/* ── Layout ───────────────────────────────────────────────────────── */
 .op-ship-helm-app .opsh-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 14px;
+  margin-bottom: 14px;
 }
+.op-ship-helm-app .opsh-grid-2 { grid-template-columns: 1fr 1fr; }
 .op-ship-helm-app .opsh-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
-.op-ship-helm-app .opsh-grid-5 { grid-template-columns: repeat(5, 1fr); }
 
-.op-ship-helm-app .field { display: flex; flex-direction: column; }
-.op-ship-helm-app label {
-  font-family: "Cinzel", serif;
-  font-size: 0.75rem;
+.op-ship-helm-app .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.op-ship-helm-app .field label {
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #948c75;
-  margin-bottom: 4px;
+  color: var(--opsh-gold);
+  font-weight: 600;
 }
+
+/* ── Inputs & selects (high contrast, no clipping) ────────────────── */
 .op-ship-helm-app input[type="text"],
 .op-ship-helm-app input[type="number"],
-.op-ship-helm-app select,
-.op-ship-helm-app textarea {
-  background: #0a1320;
-  border: 1px solid #3a5a7f;
-  color: #e8e3d3;
-  padding: 6px 8px;
+.op-ship-helm-app textarea,
+.op-ship-helm-app select {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--opsh-bg-2);
+  color: var(--opsh-ink);
+  border: 1px solid var(--opsh-border);
   border-radius: 4px;
-  font-family: "Crimson Text", serif;
-  font-size: 0.95rem;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.3;
+  min-height: 36px;
+  text-overflow: ellipsis;
+}
+.op-ship-helm-app select {
+  padding-right: 28px;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--opsh-gold) 50%), linear-gradient(135deg, var(--opsh-gold) 50%, transparent 50%);
+  background-position: calc(100% - 14px) calc(50% - 2px), calc(100% - 9px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+.op-ship-helm-app select option {
+  background: var(--opsh-bg-2);
+  color: var(--opsh-ink);
+  padding: 6px 10px;
+}
+.op-ship-helm-app textarea {
+  resize: vertical;
+  min-height: 70px;
+  font-family: inherit;
 }
 .op-ship-helm-app input:focus,
 .op-ship-helm-app select:focus,
 .op-ship-helm-app textarea:focus {
   outline: none;
-  border-color: #e6b14c;
-  box-shadow: 0 0 0 2px rgba(230, 177, 76, 0.35);
+  border-color: var(--opsh-gold);
+  box-shadow: 0 0 0 2px rgba(241, 198, 82, 0.25);
 }
 
-.op-ship-helm-app .opsh-fieldset {
-  border: 1px solid #3a5a7f;
-  border-radius: 8px;
-  padding: 10px 12px;
-  margin: 0 0 12px;
-  background: #16263b;
-}
-.op-ship-helm-app .opsh-fieldset legend {
-  font-family: "Cinzel", serif;
-  color: #e6b14c;
-  padding: 0 6px;
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-}
-
-.op-ship-helm-app .opsh-upgrade-row {
-  display: grid;
-  grid-template-columns: 1fr 2fr auto;
-  gap: 6px;
-  margin-bottom: 4px;
-  align-items: center;
-}
-
+/* ── Buttons (always clickable, no overlap) ───────────────────────── */
 .op-ship-helm-app .opsh-btn {
-  background: linear-gradient(180deg, #243a55 0%, #1c3148 100%);
-  border: 1px solid #3a5a7f;
-  color: #e8e3d3;
-  padding: 6px 12px;
+  background: var(--opsh-bg-3);
+  color: var(--opsh-ink);
+  border: 1px solid var(--opsh-border-mid);
   border-radius: 4px;
+  padding: 9px 16px;
+  font-family: "Cinzel", "Signika", serif;
+  font-size: 13px;
+  letter-spacing: 0.05em;
   cursor: pointer;
-  font-family: "Cinzel", serif;
-  font-size: 0.85rem;
+  transition: background 0.12s, border-color 0.12s, transform 0.08s;
+  position: relative;
+  z-index: 1;
+  min-height: 36px;
 }
 .op-ship-helm-app .opsh-btn:hover {
-  background: linear-gradient(180deg, #2e4666 0%, #243a55 100%);
-  border-color: #b27e1c;
-  color: #ffd078;
+  background: var(--opsh-border);
+  border-color: var(--opsh-gold);
 }
+.op-ship-helm-app .opsh-btn:active { transform: translateY(1px); }
 .op-ship-helm-app .opsh-btn-primary {
-  background: linear-gradient(180deg, #e6b14c 0%, #b27e1c 100%);
-  color: #1a1208;
+  background: linear-gradient(180deg, var(--opsh-gold) 0%, var(--opsh-gold-deep) 100%);
+  color: #1a0f02;
+  border-color: var(--opsh-gold-deep);
   font-weight: 700;
-  border-color: #ffd078;
 }
+.op-ship-helm-app .opsh-btn-primary:hover {
+  background: var(--opsh-gold);
+  filter: brightness(1.1);
+}
+.op-ship-helm-app .opsh-btn-danger {
+  background: #4a1818;
+  border-color: var(--opsh-danger);
+  color: #ffd9d0;
+}
+.op-ship-helm-app .opsh-btn-danger:hover { background: var(--opsh-danger); color: #fff; }
 .op-ship-helm-app .opsh-btn-xs {
-  padding: 2px 6px;
-  font-size: 0.7rem;
+  padding: 4px 9px;
+  font-size: 12px;
+  min-height: 28px;
 }
 
+/* ── Action rows ──────────────────────────────────────────────────── */
 .op-ship-helm-app .opsh-actions {
   display: flex;
-  gap: 8px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #2c4866;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.op-ship-helm-app .opsh-actions-main {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--opsh-border);
 }
 
-.op-ship-helm-app .opsh-pill {
-  background: #16263b;
-  border: 1px solid #3a5a7f;
+/* ── Fieldsets ────────────────────────────────────────────────────── */
+.op-ship-helm-app .opsh-fieldset {
+  border: 1px solid var(--opsh-border);
   border-radius: 6px;
-  padding: 6px 10px;
+  padding: 14px 16px 12px;
+  margin-bottom: 16px;
+  background: rgba(20, 37, 64, 0.5);
 }
-.op-ship-helm-app .opsh-pill label { display: block; }
-.op-ship-helm-app .opsh-pill span { font-family: "Cinzel", serif; color: #ffd078; }
+.op-ship-helm-app .opsh-fieldset legend {
+  color: var(--opsh-gold);
+  font-family: "Cinzel", serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0 8px;
+  font-weight: 700;
+}
 
+/* ── Stats display ────────────────────────────────────────────────── */
+.op-ship-helm-app .opsh-statgrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 6px;
+}
 .op-ship-helm-app .opsh-stat {
-  background: rgba(0,0,0,0.2);
-  border: 1px solid #2c4866;
+  background: var(--opsh-bg);
+  border: 1px solid var(--opsh-border);
   border-radius: 6px;
-  padding: 8px;
+  padding: 10px 6px;
   text-align: center;
 }
 .op-ship-helm-app .opsh-stat label {
-  display: block; margin-bottom: 4px;
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--opsh-gold);
+  margin-bottom: 4px;
 }
 .op-ship-helm-app .opsh-stat span {
   font-family: "Cinzel", serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #e6b14c;
+  font-size: 20px;
+  color: var(--opsh-ink);
+  font-weight: 600;
+}
+.op-ship-helm-app .opsh-flavor {
+  font-size: 12px;
+  color: var(--opsh-ink-dim);
+  font-style: italic;
+  margin: 6px 0 0;
 }
 
-.op-ship-helm-app .opsh-rar {
+/* ── Upgrade slots ────────────────────────────────────────────────── */
+.op-ship-helm-app .opsh-slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.op-ship-helm-app .opsh-slot-row {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) minmax(0, 1.4fr) 36px;
+  gap: 10px;
+  align-items: center;
+  background: var(--opsh-bg-2);
+  border: 1px solid var(--opsh-border);
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+.op-ship-helm-app .opsh-slot-label {
   font-family: "Cinzel", serif;
-  font-weight: 700;
+  font-size: 12px;
+  color: var(--opsh-gold);
+  letter-spacing: 0.08em;
 }
-.op-ship-helm-app .opsh-rar-common { color: #a5a5a5; }
-.op-ship-helm-app .opsh-rar-uncommon { color: #66c266; }
-.op-ship-helm-app .opsh-rar-rare { color: #5fb3d4; }
-.op-ship-helm-app .opsh-rar-legendary { color: #d4a85f; text-shadow: 0 0 6px rgba(212,168,95,0.5); }
-.op-ship-helm-app .opsh-rar-mythic { color: #d47ec0; text-shadow: 0 0 6px rgba(212,126,192,0.5); }
+.op-ship-helm-app .opsh-slot-meta {
+  font-size: 12px;
+  color: var(--opsh-ink-dim);
+  font-style: italic;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.op-ship-helm-app .opsh-slot-select { min-width: 0; }
 
-.op-ship-helm-app .opsh-upgrade-list {
-  margin: 4px 0 0 16px;
-  padding: 0;
-  line-height: 1.6;
+/* ── Rooms ─────────────────────────────────────────────────────────── */
+.op-ship-helm-app .opsh-room-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.op-ship-helm-app .opsh-room-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.3fr) 36px;
+  gap: 10px;
+  align-items: center;
+  background: var(--opsh-bg-2);
+  border: 1px solid var(--opsh-border);
+  border-radius: 5px;
+  padding: 7px 10px;
+}
+.op-ship-helm-app .opsh-room-num {
+  font-family: "Cinzel", serif;
+  font-size: 13px;
+  color: var(--opsh-gold);
+  text-align: center;
 }
 
 .op-ship-helm-app .opsh-empty {
+  color: var(--opsh-ink-dim);
   font-style: italic;
-  color: #948c75;
-  padding: 8px;
+  margin: 4px 0;
 }
 
-.op-ship-helm-app .opsh-meta {
-  font-size: 0.75rem;
-  color: #6b6555;
-  font-style: italic;
-  margin-top: 12px;
+/* ── Cost panel ───────────────────────────────────────────────────── */
+.op-ship-helm-app .opsh-cost-panel {
+  background: linear-gradient(180deg, rgba(241, 198, 82, 0.08), rgba(241, 198, 82, 0.02));
+  border-color: var(--opsh-gold-deep);
+}
+.op-ship-helm-app .opsh-cost-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.op-ship-helm-app .opsh-cost-grid > div {
+  background: var(--opsh-bg);
+  border: 1px solid var(--opsh-border);
+  border-radius: 5px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.op-ship-helm-app .opsh-cost-grid label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--opsh-gold);
+  margin-bottom: 4px;
+}
+.op-ship-helm-app .opsh-cost-grid span {
+  font-family: "Cinzel", serif;
+  font-size: 16px;
+  color: var(--opsh-ink);
+  font-weight: 600;
+}
+.op-ship-helm-app .opsh-cost-total {
+  background: linear-gradient(180deg, var(--opsh-gold-deep), #6b4a09) !important;
+  border-color: var(--opsh-gold) !important;
+}
+.op-ship-helm-app .opsh-cost-total label,
+.op-ship-helm-app .opsh-cost-total span {
+  color: #fff8e0 !important;
+}
+.op-ship-helm-app .opsh-cost-total span { font-size: 18px; }
+
+/* ── Player dashboard ─────────────────────────────────────────────── */
+.op-ship-helm-app .opsh-dashboard { color: var(--opsh-ink); }
+.op-ship-helm-app .opsh-header h2 {
+  font-family: "Cinzel", serif;
+  color: var(--opsh-gold);
+  margin: 0 0 4px;
+  font-size: 24px;
+  letter-spacing: 0.05em;
+}
+.op-ship-helm-app .opsh-sub { color: var(--opsh-ink-dim); margin: 0 0 14px; }
+
+.op-ship-helm-app .opsh-pill {
+  background: var(--opsh-bg-2);
+  border: 1px solid var(--opsh-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.op-ship-helm-app .opsh-pill label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--opsh-gold);
+  margin-bottom: 4px;
+}
+.op-ship-helm-app .opsh-pill span {
+  font-family: "Cinzel", serif;
+  font-size: 14px;
+  color: var(--opsh-ink);
+}
+
+.op-ship-helm-app .opsh-rar { padding: 2px 8px; border-radius: 4px; }
+.op-ship-helm-app .opsh-rar-common    { background: #4a5568; color: #fff; }
+.op-ship-helm-app .opsh-rar-uncommon  { background: #2f6b3e; color: #fff; }
+.op-ship-helm-app .opsh-rar-rare      { background: #2c4f8a; color: #fff; }
+.op-ship-helm-app .opsh-rar-legendary { background: #7a4520; color: #fff; }
+.op-ship-helm-app .opsh-rar-mythic    { background: linear-gradient(135deg, #7a3a8a, #c0392b); color: #fff; }
+
+.op-ship-helm-app .opsh-upgrade-list { list-style: none; padding: 0; margin: 0; }
+.op-ship-helm-app .opsh-upgrade-list li {
+  padding: 8px 10px;
+  background: var(--opsh-bg-2);
+  border: 1px solid var(--opsh-border);
+  border-radius: 5px;
+  margin-bottom: 6px;
+}
+.op-ship-helm-app .opsh-upgrade-list strong { color: var(--opsh-gold); }
+.op-ship-helm-app .opsh-upgrade-list em { color: var(--opsh-ink-dim); font-style: italic; font-size: 13px; }
+
+.op-ship-helm-app .opsh-cost-chip {
+  display: inline-block;
+  background: var(--opsh-gold-deep);
+  color: #1a0f02;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+.op-ship-helm-app .opsh-room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+.op-ship-helm-app .opsh-room-card {
+  background: var(--opsh-bg-2);
+  border: 1px solid var(--opsh-border);
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+.op-ship-helm-app .opsh-room-card label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--opsh-gold);
+  margin-bottom: 2px;
+}
+.op-ship-helm-app .opsh-room-card span { color: var(--opsh-ink); }
+
+.op-ship-helm-app .opsh-meta { font-size: 12px; color: var(--opsh-ink-dim); margin-top: 12px; }
+.op-ship-helm-app .opsh-meta-cost { font-size: 14px; color: var(--opsh-ink); }
+.op-ship-helm-app .opsh-meta-cost strong { color: var(--opsh-gold); }
+
+/* ── Custom modal (replaces deprecated V1 Dialog) ─────────────────── */
+.opsh-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+}
+.opsh-modal {
+  background: #0e1a2b;
+  color: #f5ecd4;
+  border: 2px solid #c08a1a;
+  border-radius: 8px;
+  padding: 18px 20px;
+  width: min(640px, 90vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  font-family: "Signika", "Segoe UI", sans-serif;
+}
+.opsh-modal-sm { width: min(420px, 90vw); }
+.opsh-modal h3 {
+  font-family: "Cinzel", serif;
+  color: #f1c652;
+  margin: 0 0 10px;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+}
+.opsh-modal p { margin: 0 0 12px; color: #c9bfa3; }
+.opsh-modal textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #142540;
+  color: #f5ecd4;
+  border: 1px solid #2c4670;
+  border-radius: 4px;
+  padding: 10px;
+  font-family: ui-monospace, "SF Mono", monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  resize: vertical;
+}
+.opsh-modal .opsh-actions { margin-top: 14px; justify-content: flex-end; }
+
+/* Responsive: collapse to 1-column when window is narrow */
+@media (max-width: 720px) {
+  .op-ship-helm-app .opsh-grid-2,
+  .op-ship-helm-app .opsh-grid-3 { grid-template-columns: 1fr; }
+  .op-ship-helm-app .opsh-statgrid,
+  .op-ship-helm-app .opsh-cost-grid { grid-template-columns: repeat(2, 1fr); }
+  .op-ship-helm-app .opsh-slot-row { grid-template-columns: 1fr; }
+  .op-ship-helm-app .opsh-room-row { grid-template-columns: 1fr; }
 }
